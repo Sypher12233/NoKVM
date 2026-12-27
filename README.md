@@ -50,7 +50,11 @@ Mac (needs [Homebrew](https://brew.sh)):
 bash nokvm-mac.sh install
 ```
 
-It asks you to name the device on each port.
+It asks you to name the device on each port. Press Enter for any port you don't use:
+
+![Example of the Mac install: monitor check, then naming the device on each port](images/mac-install.png)
+
+*Display IDs are hidden here. Yours will show, so cover them before sharing a screenshot.*
 
 Linux (as your normal user, without `sudo`):
 
