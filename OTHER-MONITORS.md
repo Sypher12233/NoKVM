@@ -36,6 +36,12 @@ sudo ddcutil detect
 sudo ddcutil getvcp 60
 ```
 
+**Windows**
+
+```
+powershell -ExecutionPolicy Bypass -File .\nokvm-windows.ps1 check
+```
+
 A number or input name means it works. An error means DDC/CI is off, blocked by an adapter, or not supported. Stop here if you can't get past it.
 
 ## Step 3: Find your input codes
@@ -44,9 +50,11 @@ A number or input name means it works. An error means DDC/CI is off, blocked by 
 
 **Mac:** choose each input with the monitor's buttons and run `m1ddc display 1 get input` each time. Write down the number.
 
+**Windows:** choose each input with the monitor's buttons and run `check` again each time. The number is in brackets after **Input now**.
+
 Common codes:
 
-| Input | Mac | Linux |
+| Input | Mac and Windows | Linux |
 |---|---|---|
 | DisplayPort 1 | 15 | 0x0f |
 | DisplayPort 2 | 16 | 0x10 |
@@ -118,6 +126,15 @@ display|1
 - `display`: your monitor's number from Step 2. Needed for other brands if you have more than one external monitor
 
 Running `nokvm setup` again rewrites the `input`, `split` and `usb` lines.
+
+**Windows:** run the install, then open `%LOCALAPPDATA%\NoKVM\config.txt` in Notepad. It uses the same lines, with two differences:
+
+- `self|17`: the input this PC is on
+- `monitor|1`: your monitor's number from `nokvm check`, instead of `display`
+
+Then run the install again to reload it. It keeps your settings.
+
+Steps 4 to 6 have no single test command on Windows. Set your codes here, then try `nokvm to NAME`, `nokvm flip` and `nokvm usb`.
 
 **Linux:** edit the top of `nokvm-linux.sh`, then run `bash nokvm-linux.sh install`:
 

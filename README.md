@@ -8,7 +8,8 @@ Switch a Dell monitor between two computers from the keyboard, without a separat
 
 > [!IMPORTANT]
 > **Tested on one monitor only: Dell U2722DE, firmware M3T106.**
-> Switching, side by side and keyboard sharing work on it. The flip and the Linux shortcuts are newer and still being tested.
+> Switching, side by side and keyboard sharing work on it from Mac and Linux. The flip is still being tested.
+> **The Windows version is new and has only been tested with a simulated monitor.** Please report problems as an issue.
 > Codes and features vary by model and manufacturer, so yours may behave differently.
 > Have a different monitor? Follow **[OTHER-MONITORS.md](OTHER-MONITORS.md)** before relying on this.
 
@@ -18,6 +19,7 @@ The scripts send DDC/CI commands to the monitor over the video cable. The keyboa
 |---|---|---|
 | `nokvm-mac.sh` | Apple Silicon Mac | [m1ddc](https://github.com/waydabber/m1ddc), [SwiftBar](https://github.com/swiftbar/SwiftBar) |
 | `nokvm-linux.sh` | Ubuntu with GNOME | [ddcutil](https://www.ddcutil.com) |
+| `nokvm-windows.ps1` | Windows 10 and 11 | Nothing extra |
 
 ## What you need
 
@@ -36,11 +38,13 @@ The scripts send DDC/CI commands to the monitor over the video cable. The keyboa
 | Computer | Cable | Monitor port |
 |---|---|---|
 | Mac | USB-C (picture, power and USB) | USB-C 90W |
-| Linux PC, picture | HDMI | HDMI |
-| Linux PC, USB | USB-A to USB-C data cable | USB-C data-only |
+| Linux or Windows PC, picture | HDMI | HDMI |
+| Linux or Windows PC, USB | USB-A to USB-C data cable | USB-C data-only |
 | Keyboard and mouse | their own cable or dongle | any USB-A port |
 
 Then set **Menu > USB > HDMI assign to** to **USB-C 2**. Without this, the keyboard and mouse stay on the Mac.
+
+**Three computers:** the third can use DisplayPort *in* for its picture. The monitor has only two USB links for computers, so the third needs its own keyboard and mouse, or a software option such as [Deskflow](https://github.com/deskflow/deskflow).
 
 ## Install
 
@@ -64,11 +68,19 @@ bash nokvm-linux.sh install
 
 The Linux script expects the Mac on USB-C and the PC on HDMI 1. For other ports or monitors, change the codes at the top of the file before installing.
 
+Windows (in PowerShell, no administrator rights needed):
+
+```
+powershell -ExecutionPolicy Bypass -File .\nokvm-windows.ps1 install
+```
+
+It asks you to name the device on each port, then which one is this PC. Use the same names as on the Mac so the numbers match. It adds a tray icon near the clock and starts when you sign in.
+
 ## Shortcuts
 
-Hold `Ctrl + Option + Cmd` on a Mac, or `Ctrl + Alt + Super` on Linux.
+Hold `Ctrl + Option + Cmd` on a Mac, `Ctrl + Alt + Super` on Linux, or `Ctrl + Alt + Windows` on Windows.
 
-| Key | Mac | Linux |
+| Key | Mac and Windows | Linux |
 |---|---|---|
 | `1`, `2`, `3`… | Your devices, in the order the menu lists them | `1` Mac, `3` PC |
 | `S` | Side by side, press again to flip | Same |
